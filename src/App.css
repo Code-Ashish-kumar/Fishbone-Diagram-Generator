@@ -1,0 +1,28 @@
+
+.custom-scrollbar {
+  --sb-track-color: #eaedef;
+  --sb-thumb-color: #0879ff;
+  --sb-size: 11px;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: var(--sb-size)
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+  border-radius: 3px;
+  
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .custom-scrollbar {
+    scrollbar-color: var(--sb-thumb-color)
+                     var(--sb-track-color);
+  }
+}
